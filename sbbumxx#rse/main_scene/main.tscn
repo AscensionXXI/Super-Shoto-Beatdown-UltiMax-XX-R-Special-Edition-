@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cy63foijm48yy"]
+
+[ext_resource type="PackedScene" uid="uid://ccm0m2b4d1kt8" path="res://player/character_body_2d.tscn" id="1_p5fyt"]
+
+[sub_resource type="TileSet" id="TileSet_unnrx"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 2
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
+
+[node name="Main" type="Node2D" unique_id=1110730389]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2141631303]
+tile_set = SubResource("TileSet_unnrx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=770661757]
+offset = Vector2(3, 3)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=709630600]
+position = Vector2(0, 215)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1427749074]
+shape = SubResource("WorldBoundaryShape2D_g4v7s")
+
+[node name="CharacterBody2D" parent="." unique_id=946836854 instance=ExtResource("1_p5fyt")]
+position = Vector2(-1, -60)

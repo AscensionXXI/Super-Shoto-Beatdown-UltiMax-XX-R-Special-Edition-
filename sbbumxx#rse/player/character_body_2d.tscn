@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://ccm0m2b4d1kt8"]
+
+[ext_resource type="Script" uid="uid://mx1a5dcnm167" path="res://player/character_body_2d.gd" id="1_fui21"]
+[ext_resource type="Texture2D" uid="uid://dp3orykeqrfme" path="res://icon.svg" id="1_liy72"]
+[ext_resource type="Script" uid="uid://ckk30gknsqlq2" path="res://player/state_machine.gd" id="3_ylu1k"]
+[ext_resource type="Script" uid="uid://ccvhxwcrp1t5" path="res://player/idle.gd" id="4_ydsn6"]
+[ext_resource type="Script" uid="uid://q6jxbpm2337g" path="res://player/walk.gd" id="5_scca8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_liy72")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 60.207973
+
+[sub_resource type="Animation" id="Animation_ylu1k"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ydsn6"]
+_data = {
+&"idle": SubResource("Animation_ylu1k")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=946836854 groups=["Player"]]
+script = ExtResource("1_fui21")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1834383027]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1762224779]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Animation" type="AnimationPlayer" parent="." unique_id=1581021129]
+libraries/ = SubResource("AnimationLibrary_ydsn6")
+
+[node name="StateMachine" type="Node2D" parent="." unique_id=207724849 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_ylu1k")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node2D" parent="StateMachine" unique_id=194488370]
+script = ExtResource("4_ydsn6")
+
+[node name="Walk" type="Node2D" parent="StateMachine" unique_id=1503933165]
+script = ExtResource("5_scca8")
