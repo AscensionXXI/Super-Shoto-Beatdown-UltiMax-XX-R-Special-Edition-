@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://ckk30gknsqlq2" path="res://player/state_machine.gd" id="3_ylu1k"]
 [ext_resource type="Script" uid="uid://ccvhxwcrp1t5" path="res://player/idle.gd" id="4_ydsn6"]
 [ext_resource type="Script" uid="uid://q6jxbpm2337g" path="res://player/walk.gd" id="5_scca8"]
+[ext_resource type="Script" uid="uid://jp5t3ku64qhw" path="res://player/jump.gd" id="6_5fe0u"]
+[ext_resource type="Script" uid="uid://dm2x5u414nw6f" path="res://player/fall.gd" id="7_00gdi"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -16,7 +18,18 @@ animations = [{
 "name": &"idle",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_liy72")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_liy72")
+}],
 "loop": 1,
 "name": &"walk",
 "speed": 5.0
@@ -42,9 +55,44 @@ tracks/0/keys = {
 "values": []
 }
 
+[sub_resource type="Animation" id="Animation_5fe0u"]
+resource_name = "jump"
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_scca8"]
+resource_name = "walk"
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ydsn6"]
 _data = {
-&"idle": SubResource("Animation_ylu1k")
+&"idle": SubResource("Animation_ylu1k"),
+&"jump": SubResource("Animation_5fe0u"),
+&"walk": SubResource("Animation_scca8")
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=946836854 groups=["Player"]]
@@ -52,7 +100,7 @@ script = ExtResource("1_fui21")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1834383027]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"walk"
+animation = &"jump"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1762224779]
 shape = SubResource("CircleShape2D_g4v7s")
@@ -64,8 +112,30 @@ libraries/ = SubResource("AnimationLibrary_ydsn6")
 script = ExtResource("3_ylu1k")
 initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node2D" parent="StateMachine" unique_id=194488370]
+[node name="Idle" type="Node2D" parent="StateMachine" unique_id=194488370 node_paths=PackedStringArray("idle_state", "walk_state", "jump_state", "fall_state")]
 script = ExtResource("4_ydsn6")
+idle_state = NodePath(".")
+walk_state = NodePath("../Walk")
+jump_state = NodePath("../Jump")
+fall_state = NodePath("../Fall")
 
-[node name="Walk" type="Node2D" parent="StateMachine" unique_id=1503933165]
+[node name="Walk" type="Node2D" parent="StateMachine" unique_id=1503933165 node_paths=PackedStringArray("idle_state", "walk_state", "jump_state", "fall_state")]
 script = ExtResource("5_scca8")
+idle_state = NodePath("../Idle")
+walk_state = NodePath(".")
+jump_state = NodePath("../Jump")
+fall_state = NodePath("../Fall")
+
+[node name="Jump" type="Node2D" parent="StateMachine" unique_id=1540477710 node_paths=PackedStringArray("idle_state", "walk_state", "jump_state", "fall_state")]
+script = ExtResource("6_5fe0u")
+idle_state = NodePath("../Idle")
+walk_state = NodePath("../Walk")
+jump_state = NodePath(".")
+fall_state = NodePath("../Fall")
+
+[node name="Fall" type="Node2D" parent="StateMachine" unique_id=1995353373 node_paths=PackedStringArray("idle_state", "walk_state", "jump_state", "fall_state")]
+script = ExtResource("7_00gdi")
+idle_state = NodePath("../Idle")
+walk_state = NodePath("../Walk")
+jump_state = NodePath("../Jump")
+fall_state = NodePath(".")
